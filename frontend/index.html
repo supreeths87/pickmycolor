@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PickMyColor - Phase 1</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>PickMyColor</h1>
+      <p>Upload one portrait and get worn-color/background recommendations with evidence.</p>
+    </header>
+
+    <section class="panel">
+      <label for="imageInput">Portrait Image</label>
+      <input id="imageInput" type="file" accept="image/*" />
+      <button id="analyzeBtn">Analyze</button>
+      <p class="hint">Backend URL: <code id="apiUrlText">http://127.0.0.1:8000</code></p>
+      <p id="status"></p>
+    </section>
+
+    <section class="panel requirements">
+      <h2>Image Requirements</h2>
+      <p>For accurate worn-color recommendations, upload a photo that matches these conditions:</p>
+      <ul>
+        <li>Single person in frame (no group photos).</li>
+        <li>Face and upper body clearly visible (head to at least mid-torso).</li>
+        <li>Worn area visible (t-shirt, shirt, jacket, hoodie, etc.).</li>
+        <li>Front or near-front pose; avoid side/back-only poses.</li>
+        <li>Good lighting, natural colors, no heavy filters.</li>
+        <li>Sharp image (not blurry, very dark, or overexposed).</li>
+        <li>Avoid strong occlusion (hands, bag straps, scarves covering clothing).</li>
+      </ul>
+      <p class="hint">Best input: clear indoor/outdoor portrait with plain or mildly busy background.</p>
+    </section>
+
+    <section id="meta" class="panel hidden"></section>
+
+    <section id="masks" class="panel hidden">
+      <h2>Masks</h2>
+      <div class="grid three" id="masksGrid"></div>
+    </section>
+
+    <section id="apparelPreviews" class="panel hidden">
+      <h2>Worn Color Previews (10)</h2>
+      <div class="grid" id="apparelGrid"></div>
+    </section>
+
+    <section id="bgPreviews" class="panel hidden">
+      <h2>Background Previews (10)</h2>
+      <div class="grid" id="bgGrid"></div>
+    </section>
+
+    <section id="recommendations" class="panel hidden">
+      <h2>Recommendations</h2>
+      <h3>Top 5</h3>
+      <div class="grid" id="topGrid"></div>
+      <h3>Avoid 5</h3>
+      <div class="grid" id="avoidGrid"></div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
